@@ -1,0 +1,21 @@
+[project]
+name = "gemini-mcp-streamlit-chat"
+version = "0.1.0"
+description = "A Streamlit MCP chatbot for Gemini, math, expenses, and calendar tools"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=3.4.17,<4",
+    "langchain-core>=1,<2",
+    "langchain-google-genai>=4,<5",
+    "langchain-mcp-adapters>=0.1,<1",
+    "mcp>=1.24,<2",
+    "python-dotenv>=1,<2",
+    "streamlit>=1.44,<2",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["mcp_client", "app"]
