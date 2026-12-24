@@ -79,7 +79,3 @@ Run the unit test suite to verify all servers and tools:
 uv run python -m unittest discover -s tests -v
 
 ```
-
-```
-
-```
