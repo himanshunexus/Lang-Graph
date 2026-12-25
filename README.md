@@ -79,3 +79,11 @@ Run the unit test suite to verify all servers and tools:
 uv run python -m unittest discover -s tests -v
 
 ```
+
+## Async LangGraph MCP client
+
+The [`11_mcp_client/`](11_mcp_client/) project demonstrates an asynchronous
+LangGraph client that connects to a local math MCP server over `stdio` and a
+remote expense MCP server over Streamable HTTP. Its
+[notes](11_mcp_client/notes.md) explain the architecture, graph flow, and
+configuration.
