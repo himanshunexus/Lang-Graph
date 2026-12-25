@@ -1,89 +1,50 @@
-```markdown
-# MCP Chat
+# LangGraph Learning Workspace
 
-A Gemini-powered Streamlit chatbot connected to three local **Model Context Protocol (MCP)** servers over `stdio`.
+This workspace is arranged from introductory concepts to complete chat apps.
 
-The **Expenses** and **Calendar** servers use persistent SQLite databases stored in `data/`. Initial sample records are seeded once on first run, and all subsequent changes are preserved across sessions.
+## Learning path
 
-<br>
+1. **Setup** — [0_test_installation.ipynb](./00_setup/0_test_installation.ipynb)
+2. **Graph fundamentals** — learn state and nodes with [1_bmi_cal.ipynb](./01_graph_fundamentals/1_bmi_cal.ipynb), routing with [quad_root.ipynb](./01_graph_fundamentals/quad_root.ipynb), and parallel branches with [batmans_parallel.ipynb](./01_graph_fundamentals/batmans_parallel.ipynb).
+3. **LLM workflows** — start with [2_simple_llm_workflow.ipynb](./02_llm_workflows/2_simple_llm_workflow.ipynb), then try [essay_review.ipynb](./02_llm_workflows/essay_review.ipynb), [reviwe&reply.ipynb](./02_llm_workflows/reviwe%26reply.ipynb), and [x_post.ipynb](./02_llm_workflows/x_post.ipynb).
+4. **Memory and persistence** — compare [persistence.ipynb](./03_memory_and_persistence/persistence.ipynb) with [persistence_properties.ipynb](./03_memory_and_persistence/persistence_properties.ipynb).
+5. **Tool calling** — explore search, calculator, and stock quote tools in [CHATBOAT_TOOLS](./04_tool_calling/CHATBOAT_TOOLS/).
+6. **Streamlit chat apps** — progress from [Basic_chatBoat.ipynb](./05_streamlit_chatbots/Basic_chatBoat.ipynb), through [UI_CHATBOAT](./05_streamlit_chatbots/UI_CHATBOAT/), [CHATBOAT_STREAM](./05_streamlit_chatbots/CHATBOAT_STREAM/), and [CHATBOAT_RESUME_NODB](./05_streamlit_chatbots/CHATBOAT_RESUME_NODB/), to SQLite-backed [CHATBOAT_RESUME](./05_streamlit_chatbots/CHATBOAT_RESUME/).
+7. **MCP fundamentals** — compare the SDK and FastMCP examples in [06_mcp](./06_mcp/).
+8. **Remote-ready tools** — explore the user-scoped SQLite expense ledger in [07_remote_mcp](./07_remote_mcp/).
+9. **MCP clients** — connect Gemini to a local server in [08_mcp_client](./08_mcp_client/).
+10. **Manim MCP** — render constrained linear-transformation animations in [09_manim](./09_manim/).
+11. **MCP chatbot** — combine local math, expenses, calendar, Gemini, and Streamlit in [10_mcp_chatboat](./10_mcp_chatboat/).
+12. **LangGraph MCP client** — connect a LangGraph tool loop to local and remote MCP servers in [11_mcp_client](./11_mcp_client/).
 
-## How It Works
+## Workspace files
 
-```text
-Streamlit Chat UI  <──>  Gemini (gemini-3.5-flash-lite)
-                              │
-                              ▼
-                    Local MCP Servers (stdio)
-                 ┌────────────┼────────────┐
-                 ▼            ▼            ▼
-               Math       Expenses     Calendar
-            (Stateless)   (SQLite)     (SQLite)
+- `.venv/` is a local Python environment and is not included in the repository.
+- `.env` files contain local credentials and are not included. Add API keys locally and never commit them.
+- `.github/` contains workspace configuration.
+- `CHATBOAT_RESUME/chat_history.sqlite` contains local conversation history. It is runtime data and should not be published.
 
-```
+Each chapter folder contains a `notes.md` guide describing its examples,
+important code paths, concepts, and run instructions.
 
-## Included Tools
-
-| Server | Persistence | Available Tools |
-| --- | --- | --- |
-| **Math** | Stateless | `add`, `subtract`, `multiply`, `divide` |
-| **Expenses** | SQLite (`data/`) | `add_expense`, `get_expenses`, `get_expense_summary`, `delete_expense` |
-| **Calendar** | SQLite (`data/`) | `schedule_event`, `list_events`, `delete_event` |
-
-## Quick Start
-
-### Prerequisites
-
-* **Python** installed
-* **[uv](https://docs.astral.sh/uv/)** package manager
-* A valid **Gemini API Key**
-
-### 1. Navigate to the project
+Activate the shared environment from the workspace root:
 
 ```bash
-cd 10_mcp_chatboat
-
+source .venv/bin/activate
 ```
 
-### 2. Add your API key
-
-Create a `.env` file in `10_mcp_chatboat/.env` (or in the workspace root `.env`):
-
-```env
-GEMINI_API_KEY=your_key
-
-```
-
-> **Note:** The app defaults to `gemini-3.5-flash-lite`. Your API key is used strictly by the chatbot client and is **not** passed to the MCP servers.
-
-### 3. Install dependencies
+Run a Streamlit app from its own directory, for example:
 
 ```bash
-uv sync
-
+cd 05_streamlit_chatbots/CHATBOAT_STREAM
+../../.venv/bin/streamlit run frontend.py
 ```
 
-### 4. Run the app
+Run the tools chatbot:
 
 ```bash
-uv run streamlit run app.py
-
+cd 04_tool_calling/CHATBOAT_TOOLS
+../../.venv/bin/python backend.py
 ```
 
-All MCP server scripts and SQLite database paths are resolved relative to the `10_mcp_chatboat` directory.
-
-## Verification
-
-Run the unit test suite to verify all servers and tools:
-
-```bash
-uv run python -m unittest discover -s tests -v
-
-```
-
-## Async LangGraph MCP client
-
-The [`11_mcp_client/`](11_mcp_client/) project demonstrates an asynchronous
-LangGraph client that connects to a local math MCP server over `stdio` and a
-remote expense MCP server over Streamable HTTP. Its
-[notes](11_mcp_client/notes.md) explain the architecture, graph flow, and
-configuration.
+`CHATBOAT_RESUME_NODB` keeps threads in memory. `CHATBOAT_RESUME` stores conversation checkpoints and titles in SQLite.

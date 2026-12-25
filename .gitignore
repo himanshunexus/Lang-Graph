@@ -1,8 +1,32 @@
-.venv/
-__pycache__/
-.pytest_cache/
-*.egg-info/
-data/*.db
+# Secrets and local environment
 .env
 .env.*
+**/.env
+**/.env.*
 !.env.example
+!**/.env.example
+.venv/
+**/.venv/
+
+# Python build and cache files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+**/*.egg-info/
+build/
+dist/
+
+# Local databases and generated media
+*.db
+*.sqlite
+*.sqlite3
+**/renders/
+*.mp4
+*.mov
+
+# Nested repositories and local agent runtime state
+**/.git/
+.github/modernize/.runtime/
+05_streamlit_chatbots/UI_CHATBOAT/.agents/skills/developing-with-streamlit
+05_streamlit_chatbots/UI_CHATBOAT/.claude/skills/developing-with-streamlit
